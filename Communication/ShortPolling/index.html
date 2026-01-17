@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="data"></div>
+    <script>
+      const fetchData = async () => {
+        const res = await fetch("http://localhost:3002/");
+        const data = await res.json();
+        console.log("Data", data);
+        document.getElementById("data").innerHTML = data.data;
+      };
+      let intervalId = null;
+      intervalId = setInterval(() => {
+        fetchData();
+      }, 5000);
+    </script>
+  </body>
+</html>
